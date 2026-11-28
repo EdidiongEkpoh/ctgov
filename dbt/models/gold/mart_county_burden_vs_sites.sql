@@ -48,6 +48,8 @@ WITH groups AS (
     SELECT *
         , iff(prevalence_age_adj_pct IS NULL, NULL, PERCENT_RANK() OVER (PARTITION BY condition_group, prevalence_age_adj_pct IS NULL ORDER BY prevalence_age_adj_pct)) AS burden_pctile
         , iff(sites_per_10k_affected IS NULL, NULL, PERCENT_RANK() OVER (PARTITION BY condition_group, sites_per_10k_affected IS NULL ORDER BY sites_per_10k_affected)) AS access_pctile
+        , iff(COALESCE(active_sites, 0) = 0 or sites_per_10k_affected IS NULL, NULL, PERCENT_RANK() 
+            OVER (PARTITION BY condition_group, COALESCE(active_sites, 0) AND sites_per_10k_affected IS NOT NULL ORDER BY sites_per_10k_affected)) AS access_pctile_served
     FROM rated
 )
 SELECT county_fips
@@ -63,12 +65,13 @@ SELECT county_fips
     , sites_per_10k_affected
     , burden_pctile
     , access_pctile
+    , access_pctile_served
     , burden_pctile - access_pctile AS gap_score
     , CASE
             WHEN burden_pctile IS NULL OR access_pctile IS NULL THEN 'Insufficient Data'
             WHEN burden_pctile >= 0.75 AND active_sites = 0 THEN 'High burden, no active sites'
-            WHEN burden_pctile >= 0.75 AND access_pctile < 0.25 THEN 'High burden, low access'
-            WHEN burden_pctile < 0.25 AND access_pctile >= 0.75 THEN 'Low burden, high access'
+            WHEN burden_pctile >= 0.75 AND access_pctile_served < 0.25 THEN 'High burden, low access'
+            WHEN burden_pctile < 0.25 AND access_pctile_served >= 0.75 THEN 'Low burden, high access'
             ELSE 'In Between'
       END AS gap_category
     , iff(adult_population < 10000, 1, 0) AS is_small_county
