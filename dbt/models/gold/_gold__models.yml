@@ -127,7 +127,7 @@ models:
                 to: ref('dim_trial')
                 field: nct_id
       - name: county_fips
-        description: Can point at counties PLACES doesn't cover, hencer 'severity:warn'.
+        description: Can point at counties PLACES doesn't cover, hence 'severity:warn'.
         data_tests:
           - relationships:
               arguments: 

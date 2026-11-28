@@ -67,7 +67,7 @@ SELECT county_fips
     , CASE
             WHEN burden_pctile IS NULL OR access_pctile IS NULL THEN 'Insufficient Data'
             WHEN burden_pctile >= 0.75 AND active_sites = 0 THEN 'High burden, no active sites'
-            WHEN burden_pctile >= 0.75 AND access_pctile = 0.25 THEN 'High burden, low access'
+            WHEN burden_pctile >= 0.75 AND access_pctile < 0.25 THEN 'High burden, low access'
             WHEN burden_pctile < 0.25 AND access_pctile >= 0.75 THEN 'Low burden, high access'
             ELSE 'In Between'
       END AS gap_category

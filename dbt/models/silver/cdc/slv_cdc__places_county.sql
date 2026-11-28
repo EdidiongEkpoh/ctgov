@@ -24,6 +24,6 @@ SELECT *
     , (release = MAX(release) OVER ()) AS is_latest_release
 FROM typed
 QUALIFY ROW_NUMBER() OVER (
-    partition by release, county_fips, measure_id, data_value_type_id
+    PARTITION BY release, county_fips, measure_id, data_value_type_id
     ORDER BY loaded_at DESC
 ) = 1
