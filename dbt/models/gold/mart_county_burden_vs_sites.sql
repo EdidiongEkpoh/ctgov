@@ -48,8 +48,8 @@ WITH groups AS (
     SELECT *
         , iff(prevalence_age_adj_pct IS NULL, NULL, PERCENT_RANK() OVER (PARTITION BY condition_group, prevalence_age_adj_pct IS NULL ORDER BY prevalence_age_adj_pct)) AS burden_pctile
         , iff(sites_per_10k_affected IS NULL, NULL, PERCENT_RANK() OVER (PARTITION BY condition_group, sites_per_10k_affected IS NULL ORDER BY sites_per_10k_affected)) AS access_pctile
-        , iff(COALESCE(active_sites, 0) = 0 or sites_per_10k_affected IS NULL, NULL, PERCENT_RANK() 
-            OVER (PARTITION BY condition_group, COALESCE(active_sites, 0) AND sites_per_10k_affected IS NOT NULL ORDER BY sites_per_10k_affected)) AS access_pctile_served
+        , iff(COALESCE(active_sites, 0) = 0 OR sites_per_10k_affected IS NULL, NULL, PERCENT_RANK() 
+            OVER (PARTITION BY condition_group, COALESCE(active_sites, 0) > 0 AND sites_per_10k_affected IS NOT NULL ORDER BY sites_per_10k_affected)) AS access_pctile_served
     FROM rated
 )
 SELECT county_fips
