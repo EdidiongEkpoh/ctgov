@@ -1,10 +1,10 @@
 sponsor_class,sponsor_group,sponsor_class_description
 INDUSTRY,Industry,Pharmaceutical / device / biotech company
-NIH,U.S. federal,U.S. National Institutes of Health
-FED,U.S. federal,Other U.S. federal agency
-OTHER_GOV,Academic & other,Non-federal or non-U.S. government body
-NETWORK,Academic & other,Non-federal or non-U.S. government body
-INDIV,Academic & other,Individual investigator
-OTHER,Academic & other,Universities; hospitals; foundations; other organizations
-AMBIG,Academic & other,Ambiguous classification
-UNKNOWN,Academic & other,Not classified
+NIH,U.S. Federal,U.S. National Institutes of Health
+FED,U.S. Federal,Other U.S. federal agency
+OTHER_GOV,Academic & Other,Non-federal or non-U.S. government body
+NETWORK,Academic & Other,Non-federal or non-U.S. government body
+INDIV,Academic & Other,Individual investigator
+OTHER,Academic & Other,Universities; hospitals; foundations; other organizations
+AMBIG,Academic & Other,Ambiguous classification
+UNKNOWN,Academic & Other,Not classified
