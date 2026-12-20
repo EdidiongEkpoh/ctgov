@@ -8,7 +8,7 @@ clinical trials report their results on time, why they stop early, and whether t
 
 **[Tableau Dashboard](https://public.tableau.com/app/profile/edidiong.ekpoh8227/viz/ClinicalTrialReporting/Overview?publish=yes)**
 
-![Clinical Trial Reporting, Overview](docs/overview.png)
+![Clinical Trial Reporting, Overview](docs/img/overview.png)
 
 [Overview](#overview) | [Pipeline](#pipeline) | [Data Modeling](#data-modeling) | [Dashboard](#dashboard)
 | [Results](#results) | [Limitations](#limitations) | [Data Sources](#data-sources) | **[Run it Yourself][#run-it-yourself]**
@@ -65,6 +65,17 @@ one row per county and condition, scores within valid ranges, and results never 
 freshness checks on the staging tables before every build.
 
 ## Dashboard
+
+![Dashboard Tabs](docs/img/tabs.png)
+
+The dashboard has four tabs and a filter drawer that opens from the Filters button.
+ 
+| Tab | Question | Highlights |
+|---|---|---|
+| **Overview** | Are trial results shared on time, and do trials reach the people who need them? | Charts that give a peak into each of the ensuing tabs |
+| **Reporting** | Do clinical trials report their results on time? | On-time, reported and unreported rates; trend since 2008; sponsor group × phase heat map; outcome mix; the 10 sponsors reporting worst |
+| **Early Stops** | Why do clinical trials stop early? | Stated reasons, reasons by phase, stops per year, how long trials ran before stopping |
+| **Access Gap** | Are trial sites located where the disease burden is? | County maps (gap score, trial access, prevalence) for one condition at a time; burden vs access scatter; the 15 counties with the largest gap |
 
 ## Results
  
