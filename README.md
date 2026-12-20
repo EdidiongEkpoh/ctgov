@@ -60,8 +60,8 @@ dbt builds four layers on top of the raw Snowflake tables:
 |---|---|---|
 | Staging | Tables (loaded by COPY INTO) | Raw records just as they arrived from S3 |
 | Bronze | Incremental tables | Permanent history of every version of every record, with exact duplicates removed |
-| Silver | Views | The latest version of each trial, split into conditions, locations, sponsors and interventions, plus the key questions: which trials must report
-, whether they reported on time, why they stopped, and which county each site is in |
+| Silver | Views | The latest version of each trial, split into conditions, locations, sponsors and interventions, plus the key questions: which trials must report, whether they reported on time, why they stopped, and which county each site is in 
+|
 | Gold | Tables | Star schema (trial, sponsor, condition and county dimensions, four fact tables), a county burden-vs-access mart, and a pipeline-status table |
  
 **Data quality:** 108 dbt tests (uniqueness, not-null, relationships and accepted values, plus 7 custom tests such as
