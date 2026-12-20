@@ -133,6 +133,8 @@ figures cover terminated trials.*
 - [HUD USPS ZIP Code Crosswalk](https://www.huduser.gov/portal/datasets/usps_crosswalk.html)
 
 
+## Run it Yourself
+
 You need an AWS account (an S3 bucket and an IAM role for Snowflake), a Snowflake account (the free trial is fine),
 a [Socrata app token (optional)](https://data.cdc.gov/profile/edit/developer_settings), and Python 3.12.
  
