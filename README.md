@@ -11,7 +11,7 @@ clinical trials report their results on time, why they stop early, and whether t
 ![Clinical Trial Reporting, Overview](docs/img/overview.png)
 
 [Overview](#overview) | [Pipeline](#pipeline) | [Data Modeling](#data-modeling) | [Dashboard](#dashboard)
-| [Results](#results) | [Limitations](#limitations) | [Data Sources](#data-sources) | **[Run it Yourself][#run-it-yourself]**
+| [Results](#results) | [Limitations](#limitations) | [Data Sources](#data-sources) | **[Run it Yourself](#run-it-yourself)**
 
 
 ## Overview
@@ -51,6 +51,10 @@ skips files that have already loaded.
 - **Transform** - The same workflow then runs `dbt source freshness` and `dbt build`, which builds and tests every layer.
 - **Publish** - `export.py` writes the gold tables to CSV for Tableau Public. Service users sign in to Snowflake with key
 pairs, and each job has its own role.
+
+## Data Modeling
+
+dbt builds four layers on top of the raw Snowflake tables:
 
 | Layer | Materialized as | Purpose |
 |---|---|---|
