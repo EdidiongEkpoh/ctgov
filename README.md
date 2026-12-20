@@ -1,9 +1,9 @@
 # Clinical Trial Transparency
 
-Hi hello: Welcome to my Clinical Trial Transparency project. This project features a cloud pipeline that pulls clinical
-trials records from ClinicalTrials.gov and county disease estimates from the CDC, loads them into an AWS S3 bucket, then into
-Snowflake, then transforms theh data using dbt from a raw staging layer all the way up to BI-ready gold tables. It also refreshes
-daily by via GitHub Actions. The gold tables are used to populate a dashboard that aims to answer provide insight on whether
+Hi, hello: Welcome to my Clinical Trial Transparency project. This project features a cloud pipeline that pulls clinical
+trial records from ClinicalTrials.gov and county disease estimates from the CDC, loads them into an AWS S3 bucket, then into
+Snowflake, then transforms the data using dbt from a raw staging layer all the way up to BI-ready gold tables. It also refreshes
+daily via GitHub Actions. The gold tables are used to populate a dashboard that aims to provide insight on whether
 clinical trials report their results on time, why they stop early, and whether trial sites are located where diseases are running rampant.
 
 **[Tableau Dashboard](https://public.tableau.com/app/profile/edidiong.ekpoh8227/viz/ClinicalTrialReporting/Overview?publish=yes)**
@@ -16,10 +16,10 @@ clinical trials report their results on time, why they stop early, and whether t
 
 ## Overview
 
-Clinical trials are as affective as the results that they share and if people are able to take part in them. United States
+Clinical trials are as effective as the results they share and how many people can take part. United States
 law (FDAAA 801) requires many trials to post results on ClinicalTrials.gov within a year of completion, but compliance has
-long been uneven, many trials stop before finishing, and trial sites tend to cluster around large medical centers, leaving
-other potential participants potentially unaccounted for. This project takes in the registry's rraw JSON and the CDC's 
+long been uneven; many trials stop before finishing, and trial sites tend to cluster around large medical centers, leaving
+other potential participants potentially unaccounted for. This project takes in the registry's raw JSON and the CDC's 
 county health estimates into a user-friendly dashboard that focuses on three questions:
 
 1. **Do clinical trials report their results on time?**
@@ -75,7 +75,7 @@ The dashboard has four tabs and a filter drawer that opens from the Filters butt
  
 | Tab | Question | Highlights |
 |---|---|---|
-| **Overview** | Are trial results shared on time, and do trials reach the people who need them? | Charts that give a peak into each of the ensuing tabs |
+| **Overview** | Are trial results shared on time, and do trials reach the people who need them? | Charts that give a peek into each of the ensuing tabs |
 | **Reporting** | Do clinical trials report their results on time? | On-time, reported and unreported rates; trend since 2008; sponsor group × phase heat map; outcome mix; the 10 sponsors reporting worst |
 | **Early Stops** | Why do clinical trials stop early? | Stated reasons, reasons by phase, stops per year, how long trials ran before stopping |
 | **Access Gap** | Are trial sites located where the disease burden is? | County maps (gap score, trial access, prevalence) for one condition at a time; burden vs access scatter; the 15 counties with the largest gap |
@@ -89,7 +89,7 @@ figures cover terminated trials.*
 - **Fewer than half of the trials that are legally required to report do so on time.** 47.9% of probable ACTs that were due posted results within the one-year deadline. 78.5% have posted results at some point, leaving **21.5% with no results on ClinicalTrials.gov at all**. A further 2,551 trials requested a delay and are excluded.
 - **The typical trial reports right at the deadline:** the median time from primary completion to results submission is 364 days.
 - **On-time reporting has improved only modestly** since the 2017 Final Rule, from roughly 44% to a peak of about 56% for trials completing in 2024. The reported rate dips for the most recent years because those trials are still close to their deadline.
-- **Industry is the most punctual in late-stage trials:** 67.9% on time in Phase 3 and 66.8% in Phase 4, versus 43.8% and 42.1% for academic sponsors. But industry also has the highest share of trials that never reported (23.6%, versus 20.2% academic and 13.5% U.S. federal).
+- **Industry is the most punctual in late-stage trials:** 67.9% on time in Phase 3 and 66.8% in Phase 4, versus 43.8% and 42.1% for academic sponsors. But industry also has the highest share of trials that were never reported (23.6%, versus 20.2% for academic and 13.5% for U.S. federal).
 - **Without a legal requirement, reporting mostly doesn't happen.** Across all interventional trials, only 11.6% reported on time and **74.9% have never posted results**. Unreported rates reach 81.5% for academic sponsors, compared to 59.4% for industry and 37.5% for U.S. federal sponsors. The all-trials on-time rate has roughly doubled since 2008 (about 7% to 14%), but it remains far below the rate for trials the law covers.
  
 ### Why do clinical trials stop early?
@@ -161,7 +161,7 @@ SNOWFLAKE_DBT_PRIVATE_KEY_PATH=
 ```
  
 **3. Set up Snowflake**
-- Create the `CTGOV` database, the `CTGOV_WH` warehouse, and the LOADER, TRANSFORMER and REPORTER roles.
+- Create the `CTGOV` database, the `CTGOV_WH` warehouse, and the LOADER, TRANSFORMER, and REPORTER roles.
 - Create a storage integration for your S3 bucket, an external stage on top of it, and the staging tables.
 - Create a service user for each job and attach its public key (key-pair authentication).
  
